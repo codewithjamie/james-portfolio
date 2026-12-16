@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>James Erhiemu — Senior Backend Engineer</title>
+<meta name="description" content="Portfolio of James Erhiemu, Senior Backend Engineer and Engineering Lead in Lagos, Nigeria. NestJS, Laravel, Microservices, AWS. 7+ years across fintech, e-hailing, government and AI automation." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f3ec;
+    --bg-2:#efe8da;
+    --surface:#fffdf8;
+    --surface-2:#ffffff;
+    --ink:#1a1712;
+    --ink-2:#3d3830;
+    --muted:#6f675a;
+    --line:#ddd3c0;
+    --line-strong:#c9bb9e;
+    --accent:#b45309;
+    --accent-2:#92400e;
+    --accent-soft:#fef3c7;
+    --accent-soft-2:#fde68a;
+    --teal:#0f766e;
+    --teal-soft:#ccfbf1;
+    --nav-bg:rgba(247,243,236,.92);
+    --code-bg:#1c1917;
+    --code-ink:#e7e5e4;
+    --shadow:0 10px 30px rgba(28,25,23,.08);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#131110;
+      --bg-2:#1a1714;
+      --surface:#1e1a17;
+      --surface-2:#24201c;
+      --ink:#f5f0e8;
+      --ink-2:#d6cec0;
+      --muted:#a89d8c;
+      --line:#3a332c;
+      --line-strong:#554a3e;
+      --accent:#f59e0b;
+      --accent-2:#fbbf24;
+      --accent-soft:#451a03;
+      --accent-soft-2:#78350f;
+      --teal:#2dd4bf;
+      --teal-soft:#042f2e;
+      --nav-bg:rgba(19,17,16,.92);
+      --code-bg:#0c0a09;
+      --code-ink:#e7e5e4;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .serif{font-family:Fraunces,Georgia,serif}
+
+  /* NAV */
+  .nav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .nav-name{font-weight:700;letter-spacing:-.02em;font-size:15px;text-decoration:none;white-space:nowrap}
+  .nav-name span{color:var(--accent)}
+  .nav-links{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  .nav-links a{font-size:13px;font-weight:600;text-decoration:none;color:var(--muted);padding:7px 10px;border-radius:999px}
+  .nav-links a:hover{color:var(--ink);background:var(--bg-2)}
+  @media(max-width:640px){.nav-links a{padding:6px 7px;font-size:12px}.nav-in{padding:10px 14px}}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  @media(max-width:640px){.wrap{padding:0 16px}}
+
+  /* HERO */
+  .hero{padding:52px 0 36px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.55fr .95fr;gap:36px;align-items:start}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);background:var(--accent-soft);border:1px solid var(--accent-soft-2);padding:7px 10px;border-radius:999px}
+  @media (prefers-color-scheme: dark){.eyebrow{color:var(--accent-2)}}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);flex:none}
+  h1{font-family:Fraunces,Georgia,serif;font-size:clamp(44px,7vw,72px);line-height:.95;letter-spacing:-.03em;margin:18px 0 10px;font-weight:700}
+  h1 em{font-style:normal;color:var(--accent)}
+  .hero-title{font-size:clamp(17px,2.4vw,21px);font-weight:600;color:var(--ink-2);line-height:1.35;margin:0}
+  .hero-sub{margin:16px 0 0;color:var(--muted);font-size:16px;max-width:62ch}
+  .hero-sub strong{color:var(--ink-2)}
+  .contact-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14px;padding:12px 16px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface)}
+  .btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  @media (prefers-color-scheme: dark){.btn.primary{background:var(--accent);color:#1c1005;border-color:var(--accent)}}
+  .btn:hover{transform:translateY(-1px)}
+  .meta-line{margin-top:16px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 16px}
+  .meta-line b{color:var(--ink-2)}
+
+  .hero-card{background:var(--code-bg);color:var(--code-ink);border-radius:20px;padding:22px;box-shadow:var(--shadow);overflow:hidden}
+  .hero-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .hero-card-head span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;font-weight:700}
+  .lights{display:flex;gap:6px}.lights i{width:10px;height:10px;border-radius:50%;display:block}
+  .lights i:nth-child(1){background:#f87171}.lights i:nth-child(2){background:#fbbf24}.lights i:nth-child(3){background:#34d399}
+  .code{font-family:"IBM Plex Mono",monospace;font-size:13.2px;line-height:1.75;white-space:pre-wrap;word-break:break-word;margin:0}
+  .code .k{color:#fbbf24}.code .s{color:#86efac}.code .c{color:#a8a29e}.code .p{color:#93c5fd}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .stat b{font-family:Fraunces,serif;font-size:30px;line-height:1;display:block;letter-spacing:-.02em}
+  .stat span{font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.4;display:block;margin-top:6px}
+
+  /* SECTIONS */
+  section{padding:44px 0}
+  section + section{border-top:1px solid var(--line)}
+  .sec-head{margin-bottom:22px;max-width:720px}
+  .sec-kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent);margin:0 0 8px}
+  h2{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,4vw,38px);line-height:1.05;letter-spacing:-.02em;margin:0}
+  .sec-head p{color:var(--muted);margin:10px 0 0;font-size:15.5px}
+
+  /* ROLES */
+  .role-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .filter-btn{appearance:none;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);font:inherit;font-size:13px;font-weight:700;padding:9px 13px;border-radius:999px;cursor:pointer}
+  .filter-btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  @media (prefers-color-scheme: dark){.filter-btn.active{background:var(--accent);color:#1c1005;border-color:var(--accent)}}
+  .roles-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  @media(max-width:980px){.roles-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.roles-grid{grid-template-columns:1fr}}
+  .role-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+  .role-card:hover{border-color:var(--line-strong)}
+  .role-card.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;background:var(--surface-2)}
+  .role-card h3{margin:0;font-size:16px;line-height:1.25;letter-spacing:-.01em}
+  .role-card p{margin:8px 0 0;font-size:13.5px;color:var(--muted);line-height:1.55}
+  .role-proof{margin-top:12px !important;font-size:12px !important;font-weight:700;color:var(--accent-2) !important}
+  .filter-note{font-size:13.5px;color:var(--muted);background:var(--bg-2);border:1px dashed var(--line-strong);border-radius:12px;padding:12px 14px;margin-top:14px}
+  .filter-note strong{color:var(--ink)}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  @media(max-width:720px){.skills-grid{grid-template-columns:1fr}}
+  .skill-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .skill-box h3{margin:0 0 4px;font-size:15px}
+  .skill-box > p{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-size:13px;font-weight:600;padding:7px 10px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);color:var(--ink-2)}
+  .chip.hot{background:var(--accent-soft);border-color:var(--accent-soft-2);color:var(--accent-2)}
+  @media (prefers-color-scheme: dark){.chip.hot{color:var(--accent-2)}}
+
+  /* FEATURED */
+  .featured-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.featured-grid{grid-template-columns:1fr}}
+  .feature{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative;overflow:hidden}
+  .feature::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--accent)}
+  .feature.teal::before{background:var(--teal)}
+  .feature .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);border:1px solid var(--accent-soft-2)}
+  .feature.teal .tag{background:var(--teal-soft);color:var(--teal);border-color:var(--teal-soft)}
+  .feature h3{font-family:Fraunces,serif;font-size:24px;line-height:1.1;margin:14px 0 6px;letter-spacing:-.01em}
+  .feature .role-line{font-weight:700;font-size:14px;color:var(--ink-2);margin:0}
+  .feature p.desc{color:var(--muted);font-size:14.5px;margin:10px 0 0}
+  .feature a.ext{display:inline-flex;margin-top:14px;font-size:13.5px;font-weight:700;color:var(--accent-2);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+
+  /* TIMELINE */
+  .timeline{position:relative;margin-left:8px;padding-left:28px;border-left:2px solid var(--line)}
+  .job{position:relative;padding:0 0 28px}
+  .job:last-child{padding-bottom:4px}
+  .job::before{content:"";position:absolute;left:-37px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+  .job.dim{opacity:.38}
+  .job-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .job h3{margin:0;font-size:19px;letter-spacing:-.01em;line-height:1.25}
+  .job h3 span{color:var(--muted);font-weight:600}
+  .date{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;background:var(--bg-2);border:1px solid var(--line);padding:6px 9px;border-radius:999px;white-space:nowrap;color:var(--ink-2)}
+  .job .where{font-size:13px;color:var(--muted);font-weight:600;margin:4px 0 0}
+  .job ul{margin:10px 0 0;padding-left:18px;color:var(--ink-2);font-size:14.5px}
+  .job ul li{margin:5px 0}
+  .job ul li::marker{color:var(--accent)}
+  .job-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .job-tags span{font-size:11.5px;font-weight:700;padding:5px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+  .metric{display:inline-block;background:var(--accent-soft);border:1px solid var(--accent-soft-2);color:var(--accent-2);font-weight:800;font-size:12.5px;padding:2px 7px;border-radius:999px;vertical-align:1px}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.two-col{grid-template-columns:1fr}}
+  .plain-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .plain-card h3{margin:0;font-size:16px}
+  .plain-card .where{color:var(--muted);font-size:13px;font-weight:600;margin:3px 0 0}
+  .plain-card p{color:var(--muted);font-size:14.5px;margin:10px 0 0}
+
+  /* ACHIEVEMENTS */
+  .ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:860px){.ach-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:540px){.ach-grid{grid-template-columns:1fr}}
+  .ach{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .ach b{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-2);display:block;margin-bottom:8px}
+  .ach p{margin:0;font-size:14.5px;color:var(--ink-2);line-height:1.55}
+  .ach p strong{color:var(--ink)}
+
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{font-size:13.5px;font-weight:600;padding:9px 12px;background:var(--surface);border:1px solid var(--line);border-radius:999px}
+
+  /* EDUCATION / FOOTER */
+  .edu{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+  @media(max-width:760px){.edu{grid-template-columns:1fr}}
+  .cta{background:var(--ink);color:var(--bg);border-radius:20px;padding:30px}
+  @media (prefers-color-scheme: dark){.cta{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}}
+  .cta h2{color:inherit}
+  .cta p{opacity:.85;max-width:58ch}
+  .cta .btn{background:transparent;color:inherit;border-color:currentColor}
+  .cta .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  @media (prefers-color-scheme: dark){.cta .btn.primary{color:#1c1005}}
+  footer{padding:26px 0 36px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Portfolio sections">
+  <div class="nav-in">
+    <a class="nav-name" href="#top">James Erhiemu <span>· Backend</span></a>
+    <div class="nav-links">
+      <a href="#roles">Roles</a>
+      <a href="#skills">Skills</a>
+      <a href="#featured">Featured</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Lagos, Nigeria · 7+ years</span>
+        <h1>James<br />Erhiemu<em>.</em></h1>
+        <p class="hero-title">Senior Backend Engineer · Engineering Lead<br />NestJS · Laravel · Microservices · AWS</p>
+        <p class="hero-sub">I design, build and lead <strong>scalable backend systems, APIs, distributed applications and data-driven platforms</strong> — across fintech, e-hailing, real estate, healthcare, logistics, SaaS, AI automation and government. From system architecture and database optimisation through to deployment and production support.</p>
+        <div class="contact-row">
+          <a class="btn primary" href="mailto:jamie.tive@gmail.com">Email me — jamie.tive@gmail.com</a>
+          <a class="btn" href="tel:+2348164456646">+234 816 445 6646</a>
+          <a class="btn" href="#experience">View experience ↓</a>
+          <a class="btn" href="resume.html">Download resume</a>
+        </div>
+        <div class="meta-line">
+          <span><b>Location:</b> Lagos, Nigeria</span>
+          <span><b>Focus:</b> Backend, platform &amp; technical leadership</span>
+          <span><b>Education:</b> BSc Computer Science, 2014–2018</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="hero-card" aria-label="Profile summary in code form">
+          <div class="hero-card-head"><span>engineer.profile</span><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<pre class="code"><span class="c">// What I build</span>
+<span class="k">const</span> engineer = {
+  stack: [<span class="s">'NestJS'</span>, <span class="s">'Laravel'</span>,
+          <span class="s">'Node.js'</span>, <span class="s">'TypeScript'</span>],
+  data:  [<span class="s">'PostgreSQL'</span>, <span class="s">'MySQL'</span>,
+          <span class="s">'MongoDB'</span>, <span class="s">'Redis'</span>],
+  cloud: [<span class="s">'AWS'</span>, <span class="s">'Docker'</span>, <span class="s">'CI/CD'</span>],
+  style: <span class="s">'microservices · event-driven'</span>,
+  <span class="p">lead</span>: <span class="s">'architecture → production'</span>
+}</pre>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>7+</b><span>Years building backend systems &amp; platforms</span></div>
+          <div class="stat"><b>~40%</b><span>Latency &amp; throughput improvement — Topnotch</span></div>
+          <div class="stat"><b>2</b><span>AI powered applications built in production</span></div>
+          <div class="stat"><b>30+</b><span>Organisations across Nigeria, the US &amp; remote teams</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- APPLICABLE ROLES -->
+  <section id="roles">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Applicable roles</p>
+        <h2>Roles this experience maps to</h2>
+        <p>Select a role to highlight the experience that evidences it. Every claim below is drawn from the roles and results listed further down this page.</p>
+      </div>
+      <div class="role-tools" role="group" aria-label="Filter experience by role">
+        <button class="filter-btn active" data-filter="all" type="button">All experience</button>
+        <button class="filter-btn" data-filter="backend" type="button">Senior Backend Engineer</button>
+        <button class="filter-btn" data-filter="fullstack" type="button">Senior Full Stack Engineer</button>
+        <button class="filter-btn" data-filter="lead" type="button">Technical Lead / Lead Engineer</button>
+        <button class="filter-btn" data-filter="platform" type="button">Backend / Platform Engineer</button>
+        <button class="filter-btn" data-filter="cto" type="button">CTO / Technology Executive</button>
+      </div>
+
+      <div class="roles-grid">
+        <button class="role-card" data-filter="backend" type="button">
+          <h3>Senior Backend Engineer</h3>
+          <p>Scalable APIs, microservices and data pipelines in NestJS, Laravel, Node.js and TypeScript — with database and performance optimisation.</p>
+          <p class="role-proof">Evidence: Topnotch · Carditin · Cooperate</p>
+        </button>
+        <button class="role-card" data-filter="fullstack" type="button">
+          <h3>Senior Full Stack Engineer</h3>
+          <p>End-to-end product delivery across backend, frontend, databases and infrastructure for web and mobile platforms.</p>
+          <p class="role-proof">Evidence: Pennywise · TensDrive · SparkHub</p>
+        </button>
+        <button class="role-card" data-filter="lead" type="button">
+          <h3>Technical Lead / Lead Engineer</h3>
+          <p>Architecture decisions, code reviews, engineering standards, mentoring and delivery across concurrent projects.</p>
+          <p class="role-proof">Evidence: OnTheJob · Abia State · SparkHub</p>
+        </button>
+        <button class="role-card" data-filter="platform" type="button">
+          <h3>Backend / Platform Engineer</h3>
+          <p>Microservices, event-driven systems and real-time + batch data pipelines built for high-load, high-availability environments.</p>
+          <p class="role-proof">Evidence: Topnotch · Carditin</p>
+        </button>
+        <button class="role-card" data-filter="cto" type="button">
+          <h3>CTO / Technology Executive</h3>
+          <p>Technical strategy, product engineering direction and AI automation leadership — translating business requirements into architecture and delivery plans.</p>
+          <p class="role-proof">Evidence: Legendary LLC · Verisgo Limited</p>
+        </button>
+      </div>
+      <p class="filter-note" id="filterNote"><strong>Showing all experience.</strong> Use the filters above to focus the timeline below on a specific role.</p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Core technical skills</p>
+        <h2>Stack &amp; specialisms</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Backend &amp; languages</h3>
+          <p>Day-to-day building blocks for APIs and services.</p>
+          <div class="chips">
+            <span class="chip hot">NestJS · 4 yrs</span><span class="chip hot">Laravel · 7 yrs</span><span class="chip hot">Node.js · 5 yrs</span><span class="chip hot">TypeScript · 5 yrs</span>
+            <span class="chip">PHP · 8 yrs</span><span class="chip">Express.js</span><span class="chip">REST APIs</span><span class="chip">API Integration</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Data &amp; storage</h3>
+          <p>Modelling, pipelines and performance at the data layer.</p>
+          <div class="chips">
+            <span class="chip hot">PostgreSQL · 5 yrs</span><span class="chip hot">MySQL · 6 yrs</span><span class="chip hot">MongoDB</span><span class="chip hot">Redis</span>
+            <span class="chip">Data Pipelines</span><span class="chip">Database Optimisation</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Architecture</h3>
+          <p>How systems are structured to scale and stay reliable.</p>
+          <div class="chips">
+            <span class="chip hot">Microservices</span><span class="chip hot">System Design</span><span class="chip">Distributed Systems</span>
+            <span class="chip">Event-Driven Architecture</span><span class="chip">High-Availability Systems</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Cloud, DevOps &amp; delivery</h3>
+          <p>Shipping, deploying and running systems in production.</p>
+          <div class="chips">
+            <span class="chip hot">AWS</span><span class="chip hot">Docker</span><span class="chip">CI / CD</span>
+            <span class="chip">GitHub Actions</span><span class="chip">Jenkins</span><span class="chip">Git</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section id="featured">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Featured lead-engineer work · 2023</p>
+        <h2>Lead Engineer — public platforms</h2>
+        <p>Two lead-engineer engagements from 2023, on platforms in youth employment and government.</p>
+      </div>
+      <div class="featured-grid">
+        <article class="feature">
+          <span class="tag">Youth employment · Digital skills</span>
+          <h3>OnTheJob</h3>
+          <p class="role-line">Lead Engineer · 2023</p>
+          <p class="desc">Lead Engineer on the OnTheJob platform / website (onthejob.ng) in 2023. OnTheJob is the Digital Onboarders programme, implemented by MindtheGap and founded in 2023 — it empowers young people not in education, employment or training with 21st-century digital skills to access jobs or start businesses, and supports MSMEs across Nigeria. The platform connects and onboards mentors, mentees and businesses.</p>
+          <a class="ext" href="https://onthejob.ng" target="_blank" rel="noopener">Visit onthejob.ng ↗</a>
+        </article>
+        <article class="feature teal">
+          <span class="tag">Government · Public sector</span>
+          <h3>Abia State Government Website</h3>
+          <p class="role-line">Lead Engineer · 2023</p>
+          <p class="desc">Lead Engineer for the Abia State Government website in 2023 — the official website of the Abia State Government (abiastate.gov.ng), a government / public-sector digital platform. 2023 was the year Governor Alex Otti was sworn in, on 29 May 2023.</p>
+          <a class="ext" href="https://abiastate.gov.ng" target="_blank" rel="noopener">Visit abiastate.gov.ng ↗</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Professional experience</p>
+        <h2>Where I’ve worked</h2>
+        <p>In reverse chronological order. Use the role filters above to dim roles that don’t match the position you’re hiring for.</p>
+      </div>
+
+      <div class="timeline" id="timeline">
+
+        <article class="job" data-roles="cto backend">
+          <div class="job-top"><h3>Chief Technology Officer <span>— Legendary LLC</span></h3><span class="date">2025 – 2026</span></div>
+          <p class="where">Remote · AI-powered automated platforms &amp; digital products</p>
+          <ul>
+            <li>Led technical strategy and product engineering for AI-powered automated platforms and digital products.</li>
+            <li>Designed backend architectures and API integrations supporting AI automation workflows and intelligent product features.</li>
+            <li>Worked extensively with prompt engineering, AI workflows, API orchestration and emerging AI technologies.</li>
+            <li>Translated business requirements into technical architectures, product features, development priorities and implementation plans.</li>
+            <li>Established engineering standards and provided technical direction across product development initiatives.</li>
+          </ul>
+          <div class="job-tags"><span>AI Automation</span><span>Backend Architecture</span><span>API Orchestration</span><span>Technical Strategy</span></div>
+        </article>
+
+        <article class="job" data-roles="backend platform lead">
+          <div class="job-top"><h3>Senior Backend Engineer <span>— Topnotch Brand &amp; Communications</span></h3><span class="date">2024 – Present</span></div>
+          <p class="where">Remote · Fintech &amp; data-centric applications</p>
+          <ul>
+            <li>Designed and implemented scalable microservices architecture supporting fintech and data-centric applications.</li>
+            <li>Built and maintained data processing pipelines supporting real-time and batch workloads.</li>
+            <li>Architected backend systems for high-load environments, improving latency and system throughput by <span class="metric">~40%</span>.</li>
+            <li>Implemented event-driven architecture and asynchronous processing to improve reliability and scalability.</li>
+            <li>Led backend architecture decisions covering data modelling, system design, infrastructure and application performance.</li>
+          </ul>
+          <div class="job-tags"><span>Microservices</span><span>Data Pipelines</span><span>Event-Driven</span><span>Fintech</span></div>
+        </article>
+
+        <article class="job" data-roles="backend platform">
+          <div class="job-top"><h3>Backend Engineer <span>— Bonus Technology Limited</span></h3><span class="date">2023 – 2025</span></div>
+          <p class="where">Remote · BPayEX (bpayex.com) — cryptocurrency exchange &amp; payments platform</p>
+          <ul>
+            <li>Built the core backend services for BPayEX, a live cryptocurrency exchange and payments platform for the Nigerian and African market — “Trade Crypto. Power Your Business.”</li>
+            <li>Designed and built trading and swap flows for buying, selling and swapping crypto assets including BTC, ETH, USDT, USDC, SOL and BNB.</li>
+            <li>Built wallet operations and crypto-to-fiat conversion services, enabling users to convert digital assets to local currency (NGN, GHS, KES) with instant withdrawals.</li>
+            <li>Developed bill-payment and everyday payments services, allowing users to pay bills and buy airtime and data with crypto, alongside bonuses and rewards on transactions.</li>
+          </ul>
+          <div class="job-tags"><span>Crypto Exchange</span><span>Cryptocurrency Payments</span><span>Wallets</span><span>Trading &amp; Swaps</span><span>Backend Services</span></div>
+        </article>
+
+        <article class="job" data-roles="backend fullstack lead">
+          <div class="job-top"><h3>Senior Full Stack Engineer / Technical Lead <span>— Cooperate Technologies Limited</span></h3><span class="date">Jan 2019 – Present</span></div>
+          <p class="where">Nigeria · Software products &amp; digital platforms</p>
+          <ul>
+            <li>Architect and develop scalable backend systems, REST APIs, microservices and data-driven platforms using NestJS, Laravel, Node.js, TypeScript, PHP, PostgreSQL, MySQL, MongoDB and Redis.</li>
+            <li>Deliver software across fintech, real estate, healthcare, logistics and business automation — through the full lifecycle, from requirements and architecture to deployment and production support.</li>
+            <li>Improved API response times by <span class="metric">~30%</span> through performance tuning, indexing and caching strategies.</li>
+            <li>Design and integrate payment gateways, identity verification services, third-party APIs and external business platforms.</li>
+            <li>Establish engineering standards, development workflows, technical documentation, code review practices and deployment processes; manage developers, designers, clients and project stakeholders across concurrent initiatives.</li>
+          </ul>
+          <div class="job-tags"><span>NestJS</span><span>Laravel</span><span>Microservices</span><span>Payments</span><span>Team Leadership</span></div>
+        </article>
+
+        <article class="job" data-roles="cto">
+          <div class="job-top"><h3>Chief Executive Officer <span>— Verisgo Limited</span></h3><span class="date">Executive role</span></div>
+          <p class="where">Technology / business executive leadership</p>
+          <ul>
+            <li>Chief Executive Officer of Verisgo Limited, providing executive leadership across technology and business direction.</li>
+          </ul>
+          <div class="job-tags"><span>Executive Leadership</span><span>Technology Leadership</span></div>
+        </article>
+
+        <article class="job" data-roles="backend platform">
+          <div class="job-top"><h3>Backend Engineer <span>— Carditin Innovation Technology</span></h3><span class="date">2023 – 2024</span></div>
+          <p class="where">Lagos, Nigeria · High-traffic applications</p>
+          <ul>
+            <li>Designed and maintained scalable REST APIs supporting high-traffic applications.</li>
+            <li>Built optimised data models and database architectures to improve query performance and system efficiency.</li>
+            <li>Developed backend services using Node.js, TypeScript and MongoDB for distributed applications.</li>
+            <li>Implemented secure authentication, authorisation and data protection mechanisms.</li>
+            <li>Worked with containerised application environments and collaborated on deployment and infrastructure.</li>
+          </ul>
+          <div class="job-tags"><span>Node.js</span><span>TypeScript</span><span>MongoDB</span><span>REST APIs</span><span>Auth</span></div>
+        </article>
+
+        <article class="job" data-roles="lead fullstack backend">
+          <div class="job-top"><h3>Lead Engineer <span>— OnTheJob (onthejob.ng)</span></h3><span class="date">2023</span></div>
+          <p class="where">Nigeria · Digital Onboarders platform — implemented by MindtheGap</p>
+          <ul>
+            <li>Lead Engineer on the OnTheJob platform / website in 2023.</li>
+            <li>The platform onboards and connects mentors, mentees and businesses, supporting a programme that equips young people not in education, employment or training with digital skills for jobs and businesses, and supports MSMEs across Nigeria.</li>
+          </ul>
+          <div class="job-tags"><span>Lead Engineer</span><span>Youth Employment</span><span>Digital Skills</span><span>Platform</span></div>
+        </article>
+
+        <article class="job" data-roles="lead fullstack backend">
+          <div class="job-top"><h3>Lead Engineer <span>— Abia State Government Website</span></h3><span class="date">2023</span></div>
+          <p class="where">Nigeria · abiastate.gov.ng — official Abia State Government website</p>
+          <ul>
+            <li>Lead Engineer for the Abia State Government website in 2023.</li>
+            <li>Government / public-sector digital platform — the state government’s official web presence.</li>
+          </ul>
+          <div class="job-tags"><span>Lead Engineer</span><span>Government</span><span>Public Sector</span></div>
+        </article>
+
+        <article class="job" data-roles="fullstack lead backend">
+          <div class="job-top"><h3>Senior Full Stack Engineer / Technical Lead <span>— Pennywise Investment Limited</span></h3><span class="date">2022 – 2023</span></div>
+          <p class="where">Nigeria · Fintech</p>
+          <ul>
+            <li>Developed fintech systems supporting savings, investments, virtual top-up services and bill payment workflows.</li>
+            <li>Designed backend services for financial transactions, wallet operations, user accounts and service integrations.</li>
+            <li>Built and maintained APIs connecting web and mobile applications with core financial services.</li>
+            <li>Integrated third-party payment and financial service providers into platform workflows.</li>
+            <li>Implemented authentication, validation, transaction processing and activity tracking across financial features.</li>
+          </ul>
+          <div class="job-tags"><span>Fintech</span><span>Wallets</span><span>Payments</span><span>Transactions</span></div>
+        </article>
+
+        <article class="job" data-roles="fullstack lead backend">
+          <div class="job-top"><h3>Senior Full Stack Engineer / Technical Lead <span>— TensDrive</span></h3><span class="date">2021 – 2022</span></div>
+          <p class="where">Connecticut, USA · E-hailing ride platform</p>
+          <ul>
+            <li>Contributed to the development of an e-hailing ride platform supporting rider, driver, trip and service workflows.</li>
+            <li>Designed and implemented backend APIs and application services supporting ride-booking and operational workflows.</li>
+            <li>Developed data models and business logic for users, drivers, rides, transactions and related platform operations.</li>
+            <li>Integrated third-party services and APIs required for platform functionality and operational workflows.</li>
+            <li>Contributed to application architecture, testing, deployment, troubleshooting and production support.</li>
+          </ul>
+          <div class="job-tags"><span>E-Hailing</span><span>Backend APIs</span><span>Data Modelling</span></div>
+        </article>
+
+        <article class="job" data-roles="fullstack lead backend">
+          <div class="job-top"><h3>Senior Full Stack Engineer / Technical Lead <span>— Pan-African SparkHub</span></h3><span class="date">2019 – 2021</span></div>
+          <p class="where">Nigeria · Software projects across multiple domains</p>
+          <ul>
+            <li>Built and delivered software projects across multiple business domains, contributing to backend, frontend, database and infrastructure decisions.</li>
+            <li>Designed and implemented backend APIs, database systems and application services for web and mobile platforms.</li>
+            <li>Managed and coordinated developers across project delivery and technical implementation; provided technical guidance and mentorship.</li>
+            <li>Participated in requirements gathering, technical estimation, architecture planning, code reviews and project delivery.</li>
+          </ul>
+          <div class="job-tags"><span>Full Stack</span><span>Mentorship</span><span>Code Reviews</span><span>Delivery</span></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EARLIER EXPERIENCE -->
+  <section id="earlier">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Earlier experience</p>
+        <h2>Before the CV roles</h2>
+        <p>Earlier roles from James’s public resume profile. Durations are shown exactly as listed there; no calendar dates were listed for these two roles.</p>
+      </div>
+      <div class="two-col">
+        <div class="plain-card">
+          <h3>Backend Developer — Country Pride Group</h3>
+          <p class="where">Duration listed: 1 yr 1 mo</p>
+          <p>Planned website development, converting mockups into a usable web presence with PHP.</p>
+          <div class="job-tags"><span>PHP</span><span>Web Development</span></div>
+        </div>
+        <div class="plain-card">
+          <h3>Software Developer Intern — Dzigzam Technologies</h3>
+          <p class="where">Duration listed: 5 mos</p>
+          <p>Front-end and back-end development on Portfolio Analyst, Employee Track and Account Management systems.</p>
+          <div class="job-tags"><span>Front-End</span><span>Back-End</span><span>Internal Systems</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Key engineering achievements</p>
+        <h2>What I’m known for</h2>
+      </div>
+      <div class="ach-grid">
+        <div class="ach"><b>Microservices architecture</b><p>Built <strong>distributed microservices systems</strong> supporting fintech, enterprise and multi-service platforms.</p></div>
+        <div class="ach"><b>Data systems</b><p>Designed and implemented <strong>scalable data pipelines and data models</strong> for high-volume applications — real-time and batch.</p></div>
+        <div class="ach"><b>Performance optimisation</b><p><strong>~40%</strong> latency / throughput improvement at Topnotch and <strong>~30%</strong> API response-time improvement at Cooperate Technologies, via tuning, indexing, caching and query optimisation.</p></div>
+        <div class="ach"><b>High-availability systems</b><p>Engineered backend systems designed for <strong>high-load traffic, reliability, scalability and maintainability</strong>, including event-driven async processing.</p></div>
+        <div class="ach"><b>Technical leadership</b><p>Led engineering teams, <strong>mentored developers</strong> and set engineering standards, code-review and deployment practices across multiple products.</p></div>
+        <div class="ach"><b>AI automation</b><p>Built <strong>2 AI powered applications in production</strong>, with 1 year building AI powered solutions, applying prompt engineering and API orchestration to product workflows.</p></div>
+      </div>
+
+      <div style="margin-top:28px">
+        <p class="sec-kicker">Industry experience</p>
+        <div class="pill-row">
+          <span class="pill">Fintech</span><span class="pill">Cryptocurrency Payments</span><span class="pill">Crypto Exchange Platforms</span><span class="pill">E-Hailing</span><span class="pill">Real Estate</span><span class="pill">Healthcare</span><span class="pill">Logistics</span><span class="pill">SaaS</span><span class="pill">AI Automation</span><span class="pill">Enterprise Software</span><span class="pill">Government / Public Sector</span><span class="pill">Youth Employment / Digital Skills</span><span class="pill">Digital Products</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION + STRENGTHS -->
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Education &amp; strengths</p>
+        <h2>Background</h2>
+      </div>
+      <div class="edu">
+        <div class="plain-card">
+          <h3>BSc — Computer Science</h3>
+          <p class="where">Catholic University College of Ghana · 2014 – 2018 · Ghana</p>
+          <p>Professional development across backend architecture, microservices design, distributed systems, cloud engineering, system design, database optimisation, CI/CD, clean code practices, AI automation and prompt engineering.</p>
+        </div>
+        <div class="plain-card">
+          <h3>Additional strengths</h3>
+          <p>Technical leadership · System architecture · Analytical thinking · Problem solving · Team leadership · Project delivery · Stakeholder collaboration · Technical mentorship · Attention to detail · Fast-paced environments · Remote collaboration</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="border-top:none;padding-top:8px">
+    <div class="wrap">
+      <div class="cta">
+        <p class="sec-kicker" style="color:var(--accent-2)">Get in touch</p>
+        <h2>Hiring for a backend, lead or CTO role?</h2>
+        <p>I’m based in Lagos, Nigeria, with experience working remotely with teams in the US and internationally. The fastest way to reach me is by email or phone.</p>
+        <div class="contact-row">
+          <a class="btn primary" href="mailto:jamie.tive@gmail.com">jamie.tive@gmail.com</a>
+          <a class="btn" href="tel:+2348164456646">+234 816 445 6646</a>
+        </div>
+        <p class="mono" style="font-size:12.5px;margin-top:18px;opacity:.75">Lagos, Nigeria · Senior Backend Engineer — NestJS · Laravel · Microservices · AWS</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>James Erhiemu — Senior Backend Engineer · Lagos, Nigeria</span>
+    <span><a href="mailto:jamie.tive@gmail.com" style="font-weight:700">jamie.tive@gmail.com</a> · <a href="tel:+2348164456646" style="font-weight:700">+234 816 445 6646</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var notes = {
+    all: "<strong>Showing all experience.</strong> Use the filters above to focus the timeline below on a specific role.",
+    backend: "<strong>Senior Backend Engineer:</strong> highlighting Topnotch, Carditin, Cooperate Technologies and the backend-heavy lead roles.",
+    fullstack: "<strong>Senior Full Stack Engineer:</strong> highlighting Pennywise, TensDrive, SparkHub, Cooperate Technologies and the 2023 lead-engineer platforms.",
+    lead: "<strong>Technical Lead / Lead Engineer:</strong> highlighting OnTheJob, the Abia State Government website, SparkHub, Pennywise, TensDrive and Cooperate Technologies.",
+    platform: "<strong>Backend / Platform Engineer (Microservices & Data Pipelines):</strong> highlighting Topnotch and Carditin — microservices, event-driven systems and data pipelines.",
+    cto: "<strong>CTO / Technology Executive:</strong> highlighting Legendary LLC (CTO, AI automation) and Verisgo Limited."
+  };
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var roleCards = document.querySelectorAll('.role-card');
+  var jobs = document.querySelectorAll('#timeline .job');
+  var note = document.getElementById('filterNote');
+
+  function applyFilter(key){
+    filterBtns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-filter')===key); });
+    roleCards.forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-filter')===key); });
+    jobs.forEach(function(j){
+      if(key==='all'){ j.classList.remove('dim'); return; }
+      var roles = (j.getAttribute('data-roles')||'').split(' ');
+      j.classList.toggle('dim', roles.indexOf(key)===-1);
+    });
+    if(note && notes[key]) note.innerHTML = notes[key];
+  }
+  filterBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      applyFilter(b.getAttribute('data-filter'));
+      var t = document.getElementById('experience');
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  roleCards.forEach(function(c){
+    c.addEventListener('click', function(){
+      applyFilter(c.getAttribute('data-filter'));
+      var t = document.getElementById('experience');
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+})();
+</script>
+</body>
+</html>
