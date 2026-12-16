@@ -2,7 +2,7 @@
 
 Personal portfolio website for James Erhiemu, Senior Backend Engineer and Engineering Lead based in Lagos, Nigeria.
 
-Live site: https://james-erhiemu-portfolio.vercel.app
+Live site: https://james-erhiemu.vercel.app
 
 ## Stack
 
